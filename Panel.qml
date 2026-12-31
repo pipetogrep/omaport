@@ -480,27 +480,19 @@ Panel {
         }
 
         // Empty state
-        ColumnLayout {
+        Column {
           visible: root.filteredServers.length === 0
           Layout.fillWidth: true
-          Layout.topMargin: Style.space(18)
+          Layout.topMargin: Style.space(22)
           Layout.bottomMargin: Style.space(18)
+          Layout.leftMargin: Style.space(16)
+          Layout.rightMargin: Style.space(16)
           spacing: Style.space(6)
 
-          Rectangle {
-            readonly property real dotSize: Style.space(22)
-            Layout.alignment: Qt.AlignHCenter
-            Layout.preferredWidth: dotSize
-            Layout.preferredHeight: dotSize
-            radius: dotSize / 2
-            antialiasing: true
-            color: "transparent"
-            border.width: Math.max(2, Style.spaceReal(2))
-            border.color: root.dim
-          }
-
           PlainText {
-            Layout.alignment: Qt.AlignHCenter
+            width: parent.width
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WordWrap
             text: root.query !== "" ? strings.t("noMatches") : strings.t("emptyTitle")
             color: root.foreground
             font.family: root.fontFamily
@@ -510,7 +502,9 @@ Panel {
 
           PlainText {
             visible: root.query === ""
-            Layout.alignment: Qt.AlignHCenter
+            width: parent.width
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.WordWrap
             text: strings.t("emptyHint")
             color: root.dim
             font.family: root.fontFamily
